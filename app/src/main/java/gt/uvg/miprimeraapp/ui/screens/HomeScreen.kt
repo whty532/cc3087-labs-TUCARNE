@@ -46,7 +46,7 @@ fun HomeScreen(
     }
 
     // Estado del contador de aplausos
-    var applauseCount by remember {
+    var applauseCount by rememberSaveable() {
         mutableStateOf(0)
     }
 
