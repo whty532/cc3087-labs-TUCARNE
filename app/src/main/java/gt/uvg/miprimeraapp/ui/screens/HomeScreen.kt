@@ -45,9 +45,7 @@ fun HomeScreen(
     }
 
     // Estado del contador de aplausos
-    var applauseCount by rememberSaveable {
-        mutableStateOf(0)
-    }
+    var applauseCount = 0
 
     // Lista que cambia dependiendo de los filtros
     val visibleArticles = articles.filter { article ->
@@ -115,7 +113,6 @@ fun HomeScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
         ) {
-
             Switch(
                 checked = showShortReadsOnly,
                 onCheckedChange = {
