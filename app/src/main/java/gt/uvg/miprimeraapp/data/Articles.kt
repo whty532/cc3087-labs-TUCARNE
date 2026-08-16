@@ -5,27 +5,33 @@ import gt.uvg.miprimeraapp.model.Article
 val articles = listOf(
 
     Article(
-        name = "Ana Robles",
+        author = "Ana Robles",
         title = "Cinco recetas fáciles para cocinar entre semana",
-        resume = "Ideas rápidas para preparar comida casera sin pasar horas en la cocina.",
+        excerpt = "Ideas rápidas para preparar comida casera sin pasar horas en la cocina.",
+        readingMinutes = 5,
         date = "12 dic",
-        readTime = 5
+        isAuthorFollowed = true,
+        isFeatured = false
     ),
 
     Article(
-        name = "Diego Marroquín",
+        author = "Diego Marroquín",
         title = "Cómo preparar una pizza casera paso a paso",
-        resume = "Aprende una receta sencilla para hacer masa y hornear una pizza deliciosa.",
+        excerpt = "Aprende una receta sencilla para hacer masa y hornear una pizza deliciosa.",
+        readingMinutes = 8,
         date = "9 dic",
-        readTime = 8
+        isAuthorFollowed = false,
+        isFeatured = true
     ),
 
     Article(
-        name = "Sofía René",
+        author = "Sofía René",
         title = "Postres fáciles para compartir en familia",
-        resume = "Tres opciones rápidas para preparar postres con ingredientes sencillos.",
+        excerpt = "Tres opciones rápidas para preparar postres con ingredientes sencillos.",
+        readingMinutes = 4,
         date = "7 dic",
-        readTime = 6
+        isAuthorFollowed = true,
+        isFeatured = true
     )
 
 )

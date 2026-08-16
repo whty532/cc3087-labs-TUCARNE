@@ -1,9 +1,11 @@
 package gt.uvg.miprimeraapp.model
 
 data class Article(
-    val name: String,
+    val author: String,
     val title: String,
-    val resume: String,
+    val excerpt: String,
+    val readingMinutes: Int,
     val date: String,
-    val readTime: Int
+    val isAuthorFollowed: Boolean,
+    val isFeatured: Boolean
 )
