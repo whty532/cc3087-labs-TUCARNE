@@ -1,5 +1,6 @@
 package gt.uvg.miprimeraapp.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,30 +14,67 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun Tabs(
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(20.dp)
     ) {
 
         Text(
             text = "Para ti",
-            fontWeight = FontWeight.Bold,
-            color = Color.Black
+            fontWeight = if (selectedTab == "Para ti") {
+                FontWeight.Bold
+            } else {
+                FontWeight.Normal
+            },
+            color = if (selectedTab == "Para ti") {
+                Color.Black
+            } else {
+                Color.Gray
+            },
+            modifier = Modifier.clickable {
+                onTabSelected("Para ti")
+            }
         )
 
         Text(
             text = "Siguiendo",
-            color = Color.Gray
+            fontWeight = if (selectedTab == "Siguiendo") {
+                FontWeight.Bold
+            } else {
+                FontWeight.Normal
+            },
+            color = if (selectedTab == "Siguiendo") {
+                Color.Black
+            } else {
+                Color.Gray
+            },
+            modifier = Modifier.clickable {
+                onTabSelected("Siguiendo")
+            }
         )
 
         Text(
             text = "Destacados",
-            color = Color.Gray
+            fontWeight = if (selectedTab == "Destacados") {
+                FontWeight.Bold
+            } else {
+                FontWeight.Normal
+            },
+            color = if (selectedTab == "Destacados") {
+                Color.Black
+            } else {
+                Color.Gray
+            },
+            modifier = Modifier.clickable {
+                onTabSelected("Destacados")
+            }
         )
 
     }

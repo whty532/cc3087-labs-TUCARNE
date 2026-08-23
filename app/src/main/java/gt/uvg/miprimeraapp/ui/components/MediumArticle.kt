@@ -1,10 +1,15 @@
 package gt.uvg.miprimeraapp.ui.components
 
-import androidx.compose.ui.tooling.preview.Preview
-import gt.uvg.miprimeraapp.data.articles
-import gt.uvg.miprimeraapp.ui.theme.MiPrimeraAppTheme
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,9 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import gt.uvg.miprimeraapp.data.articles
 import gt.uvg.miprimeraapp.model.Article
+import gt.uvg.miprimeraapp.ui.theme.MiPrimeraAppTheme
 
 @Composable
 fun MediumArticle(
@@ -42,44 +50,52 @@ fun MediumArticle(
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF3EE1B3))
+                        .background(Color(0xFF3BE1C6))
                 )
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(
+                    modifier = Modifier.width(8.dp)
+                )
 
                 Text(
-                    text = article.name,
+                    text = article.author,
                     fontSize = 12.sp,
                     color = Color.Gray
                 )
 
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(
+                modifier = Modifier.height(8.dp)
+            )
 
-            // Título
+            // Titulo
             Text(
                 text = article.title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(
+                modifier = Modifier.height(8.dp)
+            )
 
-            // Resumen
+            // Extracto
             Text(
-                text = article.resume,
+                text = article.excerpt,
                 fontSize = 14.sp,
                 color = Color.Gray
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(
+                modifier = Modifier.height(8.dp)
+            )
 
-            // Metadata
+            // Tiempo de lectura y fecha
             Row {
 
                 Text(
-                    text = "${article.readTime} min de lectura • ${article.date}",
+                    text = "${article.readingMinutes} min de lectura • ${article.date}",
                     fontSize = 12.sp,
                     color = Color.Gray
                 )
@@ -88,13 +104,15 @@ fun MediumArticle(
 
         }
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(
+            modifier = Modifier.width(16.dp)
+        )
 
         // Miniatura
         Box(
             modifier = Modifier
                 .size(80.dp)
-                .background(Color(0xFFE8C588))
+                .background(Color(0xFFE8C77F))
         )
 
     }
@@ -105,7 +123,10 @@ fun MediumArticle(
 @Composable
 fun MediumArticlePreview() {
 
-    MiPrimeraAppTheme {
+    MiPrimeraAppTheme(
+        darkTheme = false,
+        dynamicColor = false
+    ) {
 
         MediumArticle(
             article = articles[0]
