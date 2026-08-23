@@ -19,38 +19,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import gt.uvg.miprimeraapp.data.articles
+import gt.uvg.miprimeraapp.model.Article
 import gt.uvg.miprimeraapp.ui.components.Divider
 import gt.uvg.miprimeraapp.ui.components.MediumArticle
 import gt.uvg.miprimeraapp.ui.components.Tabs
 import gt.uvg.miprimeraapp.ui.components.TopBar
-import gt.uvg.miprimeraapp.ui.theme.MiPrimeraAppTheme
 
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier
 ) {
 
-    // Estado de la busqueda
     var searchQuery by rememberSaveable {
         mutableStateOf("")
     }
 
-    // Estado del filtro de lecturas cortas
     var showShortReadsOnly by rememberSaveable {
         mutableStateOf(false)
     }
 
-    // Estado de la pestana seleccionada
     var selectedTab by rememberSaveable {
         mutableStateOf("Para ti")
     }
 
-    // Estado del contador de aplausos
     var applauseCount by rememberSaveable {
         mutableIntStateOf(0)
     }
 
-    // Lista que cambia dependiendo de los filtros
     val visibleArticles = articles.filter { article ->
 
         val matchesSearch =
@@ -68,11 +63,8 @@ fun HomeScreen(
                     article.readingMinutes <= 5
 
         val matchesTab = when (selectedTab) {
-
             "Siguiendo" -> article.isAuthorFollowed
-
             "Destacados" -> article.isFeatured
-
             else -> true
         }
 
@@ -80,6 +72,47 @@ fun HomeScreen(
                 matchesShortReads &&
                 matchesTab
     }
+
+    HomeContent(
+        visibleArticles = visibleArticles,
+
+        searchQuery = searchQuery,
+        onSearchQueryChange = {
+            searchQuery = it
+        },
+
+        showShortReadsOnly = showShortReadsOnly,
+        onShortReadsOnlyChange = {
+            showShortReadsOnly = it
+        },
+
+        selectedTab = selectedTab,
+        onTabSelected = {
+            selectedTab = it
+        },
+
+        applauseCount = applauseCount,
+        onApplaud = {
+            applauseCount++
+        },
+
+        modifier = modifier
+    )
+}
+
+@Composable
+fun HomeContent(
+    visibleArticles: List<Article>,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    showShortReadsOnly: Boolean,
+    onShortReadsOnlyChange: (Boolean) -> Unit,
+    selectedTab: String,
+    onTabSelected: (String) -> Unit,
+    applauseCount: Int,
+    onApplaud: () -> Unit,
+    modifier: Modifier = Modifier
+) {
 
     Column(
         modifier = modifier.fillMaxSize()
@@ -89,9 +122,7 @@ fun HomeScreen(
 
         Tabs(
             selectedTab = selectedTab,
-            onTabSelected = {
-                selectedTab = it
-            }
+            onTabSelected = onTabSelected
         )
 
         Divider()
@@ -99,9 +130,7 @@ fun HomeScreen(
         // Busqueda
         OutlinedTextField(
             value = searchQuery,
-            onValueChange = {
-                searchQuery = it
-            },
+            onValueChange = onSearchQueryChange,
             placeholder = {
                 Text("Buscar por titulo o autor")
             },
@@ -116,11 +145,10 @@ fun HomeScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
         ) {
+
             Switch(
                 checked = showShortReadsOnly,
-                onCheckedChange = {
-                    showShortReadsOnly = it
-                }
+                onCheckedChange = onShortReadsOnlyChange
             )
 
             Text(
@@ -143,11 +171,9 @@ fun HomeScreen(
             )
         )
 
-        // Contador de aplausos
+        // Aplausos
         Button(
-            onClick = {
-                applauseCount++
-            },
+            onClick = onApplaud,
             modifier = Modifier.padding(
                 start = 16.dp,
                 bottom = 8.dp
@@ -160,7 +186,7 @@ fun HomeScreen(
 
         }
 
-        // Cuando no hay articulos
+        // Estado sin resultados
         if (visibleArticles.isEmpty()) {
 
             Text(
@@ -169,13 +195,12 @@ fun HomeScreen(
             )
 
             Text(
-                text = "Cambia la pestana, la busqueda o el filtro.",
+                text = "Cambia la pestaña, la busqueda o el filtro.",
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
 
         } else {
 
-            // Muestra los articulos
             visibleArticles.forEach { article ->
 
                 MediumArticle(
@@ -189,20 +214,44 @@ fun HomeScreen(
         }
 
     }
-
 }
 
-@Preview(showBackground = true)
+@Preview(
+    showBackground = true,
+    name = "Con resultados"
+)
 @Composable
-fun HomeScreenPreview() {
+fun HomeContentWithResultsPreview() {
 
-    MiPrimeraAppTheme(
-        darkTheme = false,
-        dynamicColor = false
-    ) {
+    HomeContent(
+        visibleArticles = articles,
+        searchQuery = "a",
+        onSearchQueryChange = {},
+        showShortReadsOnly = false,
+        onShortReadsOnlyChange = {},
+        selectedTab = "Para ti",
+        onTabSelected = {},
+        applauseCount = 3,
+        onApplaud = {}
+    )
+}
 
-        HomeScreen()
+@Preview(
+    showBackground = true,
+    name = "Sin resultados"
+)
+@Composable
+fun HomeContentEmptyPreview() {
 
-    }
-
+    HomeContent(
+        visibleArticles = emptyList(),
+        searchQuery = "sin coincidencia",
+        onSearchQueryChange = {},
+        showShortReadsOnly = false,
+        onShortReadsOnlyChange = {},
+        selectedTab = "Destacados",
+        onTabSelected = {},
+        applauseCount = 3,
+        onApplaud = {}
+    )
 }
